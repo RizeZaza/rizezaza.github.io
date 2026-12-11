@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIZE | Creative Studio & Game Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #111114;
+      --bg-elevated: #18181c;
+      --border-subtle: #27272a;
+      --border-hover: #3f3f46;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: #fafafa;
+      overflow-x: hidden;
+      background-image: radial-gradient(#27272a 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .surface-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Genshin Impact Card: Subtle Astral Sky Blue */
+    .genshin-surface {
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.14) 0%, #111114 36%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .genshin-surface:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    /* Honor of Kings Card: Subtle Crimson Amber */
+    .hok-surface {
+      background: linear-gradient(180deg, rgba(190, 18, 60, 0.15) 0%, #111114 36%);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hok-surface:hover {
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
+    /* Honkai: Star Rail Card: Cosmic Violet & Astral Indigo */
+    .hsr-surface {
+      background: linear-gradient(180deg, rgba(124, 58, 237, 0.16) 0%, #111114 36%);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hsr-surface:hover {
+      border-color: rgba(167, 139, 250, 0.5);
+    }
+
+    /* Page Transition */
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-section {
+      animation: pageEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tactile Button Press & Interaction Feedback */
+    button, .interactive-card {
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active, .interactive-card:active {
+      transform: scale(0.96);
+    }
+
+    /* Ripple Flash Effect on Click */
+    .btn-ripple {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      transform: scale(0);
+      animation: rippleAnim 0.5s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-zinc-200 selection:text-zinc-900">
+
+  <!-- Top Navigation & Hamburger Drawer -->
+  <header class="sticky top-0 z-50 bg-[#09090b]/90 backdrop-blur-md border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <button onclick="navigateTo('landing')" class="flex items-center gap-2.5 text-left group">
+        <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span>
+        <span class="font-display text-xl font-bold tracking-tight text-white">RIZE<span class="text-zinc-500">.ID</span></span>
+      </button>
+
+      <!-- Desktop Inline Links -->
+      <nav class="hidden md:flex items-center gap-1 bg-zinc-900/90 p-1 rounded-lg border border-zinc-800">
+        <button onclick="navigateTo('landing')" data-nav="landing" class="nav-link px-3.5 py-1.5 rounded-md text-xs font-semibold bg-zinc-800 text-white">
+          Beranda
+        </button>
+        <button onclick="navigateTo('creative')" data-nav="creative" class="nav-link px-3.5 py-1.5 rounded-md text-xs font-semibold text-zinc-400 hover:text-white">
+          Creative & Portofolio
+        </button>
+        <button onclick="navigateTo('game')" data-nav="game" class="nav-link px-3.5 py-1.5 rounded-md text-xs font-semibold text-zinc-400 hover:text-white">
+          Game Services
+        </button>
+        <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-3.5 py-1.5 rounded-md text-xs font-semibold text-zinc-400 hover:text-white">
+          Tentang
+        </button>
+      </nav>
+
+      <!-- Right Controls: Direct WA + Hamburger Button -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="orderWA('Tanya Layanan Rize')" class="btn-ripple hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold">
+          <span>Hubungi WA</span>
+          <span>↗</span>
+        </button>
+
+        <!-- Hamburger Menu Trigger -->
+        <button id="hamburger-btn" onclick="toggleDrawer()" aria-label="Buka Menu" class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-200">
+          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hamburger Slide-Down Menu Drawer (Clean & Minimalist) -->
+    <div id="mobile-drawer" class="hidden border-t border-zinc-800 bg-[#0c0c0f]">
+      <div class="max-w-5xl mx-auto px-5 py-4 space-y-1.5">
+        <div class="font-mono-code text-[11px] uppercase tracking-wider text-zinc-500 px-3 pb-1">Navigasi Halaman</div>
+        
+        <button onclick="navigateTo('landing')" data-nav="landing" class="drawer-link w-full flex items-center px-3.5 py-3 rounded-xl bg-zinc-800/80 text-white text-sm font-semibold">
+          <span>Beranda</span>
+        </button>
+
+        <button onclick="navigateTo('creative')" data-nav="creative" class="drawer-link w-full flex items-center px-3.5 py-3 rounded-xl text-zinc-300 hover:bg-zinc-900 text-sm font-semibold">
+          <span>Creative Studio & Portofolio</span>
+        </button>
+
+        <button onclick="navigateTo('game')" data-nav="game" class="drawer-link w-full flex items-center px-3.5 py-3 rounded-xl text-zinc-300 hover:bg-zinc-900 text-sm font-semibold">
+          <span>Game Services</span>
+        </button>
+
+        <button onclick="navigateTo('about')" data-nav="about" class="drawer-link w-full flex items-center px-3.5 py-3 rounded-xl text-zinc-300 hover:bg-zinc-900 text-sm font-semibold">
+          <span>Tentang Developer & Kreator</span>
+        </button>
+
+        <div class="pt-3 mt-2 border-t border-zinc-800/80 flex items-center justify-between px-2">
+          <span class="text-xs text-zinc-500">Pembayaran: <strong class="text-zinc-300">BSI & DANA</strong></span>
+          <button onclick="orderWA('Tanya Layanan Rize')" class="btn-ripple px-4 py-2 rounded-lg bg-white text-zinc-950 text-xs font-bold">
+            Chat WhatsApp ↗
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 1: LANDING PAGE (BERANDA + ALUR ORDER + FAQ + RATING)-->
+  <!-- ========================================================= -->
+  <main id="page-landing" class="page-section flex-grow max-w-5xl w-full mx-auto px-5 py-10 sm:py-16">
+    
+    <!-- Editorial Hero -->
+    <div class="max-w-3xl mb-12 reveal-on-scroll">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-zinc-900 border border-zinc-800 font-mono-code text-xs text-zinc-300 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        STATUS: OPEN ORDER • ONLINE
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-5">
+        Visual rapi untuk tugasmu.<br>
+        <span class="text-zinc-400">Akun game terawat tanpa ribet.</span>
+      </h1>
+
+      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-2xl mb-8">
+        Selamat datang di <strong class="text-zinc-200">Rize.ID</strong>, platform layanan kreatif & gaming milik <strong class="text-zinc-200">Umar (Rize)</strong>. Melayani <strong class="text-zinc-200">editing video tugas, desain poster, dan slide PPT</strong> ramah mahasiswa, sekaligus <strong class="text-zinc-200">joki manual & slot skin privilege</strong> untuk Genshin Impact, Honor of Kings, dan Honkai: Star Rail.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <button onclick="navigateTo('creative')" class="btn-ripple px-6 py-3.5 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 text-sm font-bold">
+          Buka Creative & Portofolio →
+        </button>
+        <button onclick="navigateTo('game')" class="btn-ripple px-6 py-3.5 rounded-xl bg-zinc-900 text-white border border-zinc-700 hover:border-zinc-500 text-sm font-semibold">
+          Cek Pricelist Game →
+        </button>
+      </div>
+    </div>
+
+    <!-- Bento Grid: 2 Divisi Utama -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+      
+      <!-- Bento Card 1: Creative Studio -->
+      <div onclick="navigateTo('creative')" class="reveal-on-scroll interactive-card surface-card rounded-2xl p-6 sm:p-8 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300">DIVISI 01 // CREATIVE</span>
+            <span class="text-zinc-500 group-hover:text-white group-hover:translate-x-1 transition">↗</span>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-white mb-2">Edit Video Tugas & Desain Grafis</h2>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+            Bantu beresin video presentasi kelompok, dokumenter, poster acara, pricelist usaha, hingga slide PPT yang bersih.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs">
+          <span class="font-mono-code text-zinc-400">Mulai Rp 20.000</span>
+          <span class="font-semibold text-white group-hover:underline">Lihat 3 Sampel Karya →</span>
+        </div>
+      </div>
+
+      <!-- Bento Card 2: Game Services -->
+      <div onclick="navigateTo('game')" class="reveal-on-scroll interactive-card surface-card rounded-2xl p-6 sm:p-8 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono-code text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300">DIVISI 02 // GAMING</span>
+            <span class="text-zinc-500 group-hover:text-white group-hover:translate-x-1 transition">↗</span>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-white mb-2">Joki & Privilege Game</h2>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+            Rawat akun & quest <strong class="text-zinc-200">Genshin Impact</strong>, joki rank & slot skin privilege <strong class="text-zinc-200">Honor of Kings</strong>, serta joki <strong class="text-zinc-200">Honkai: Star Rail</strong>.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs">
+          <span class="font-mono-code text-zinc-400">Genshin • HOK • HSR</span>
+          <span class="font-semibold text-white group-hover:underline">Lihat Daftar Harga →</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Compact Info Strip -->
+    <div class="reveal-on-scroll surface-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs mb-12">
+      <div>
+        <div class="font-mono-code text-zinc-500 mb-1">01 / PENGERJAAN</div>
+        <div class="text-zinc-200 font-semibold">100% Manual & Terima Deadline Mepet</div>
+      </div>
+      <div>
+        <div class="font-mono-code text-zinc-500 mb-1">02 / TRANSAKSI</div>
+        <div class="text-zinc-200 font-semibold">Transfer Bank Syariah Indonesia (BSI) & DANA</div>
+      </div>
+      <div>
+        <div class="font-mono-code text-zinc-500 mb-1">03 / KONSULTASI</div>
+        <div class="text-zinc-200 font-semibold">Fast Response via WhatsApp</div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ALUR ORDER (HOW TO ORDER) 4 LANGKAH                       -->
+    <!-- ========================================================= -->
+    <section class="reveal-on-scroll mb-12">
+      <div class="mb-6">
+        <div class="font-mono-code text-xs text-emerald-400 mb-1.5">WORKFLOW // CARA PEMESANAN</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Alur Order di Rize.ID</h2>
+        <p class="text-zinc-400 text-xs sm:text-sm mt-1">Proses simpel, transparan, dan tanpa ribet.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="surface-card rounded-2xl p-5">
+          <div class="font-mono-code text-xs text-emerald-400 mb-2">LANGKAH 01</div>
+          <h3 class="font-display text-base font-bold text-white mb-1.5">Pilih Layanan</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Cek paket editing video, desain grafis, atau daftar harga joki & privilege game yang kamu butuhkan.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5">
+          <div class="font-mono-code text-xs text-emerald-400 mb-2">LANGKAH 02</div>
+          <h3 class="font-display text-base font-bold text-white mb-1.5">Konsultasi di WA</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Klik tombol order untuk kirim bahan mentah (video/materi) atau detail akun & target rank via WhatsApp.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5">
+          <div class="font-mono-code text-xs text-emerald-400 mb-2">LANGKAH 03</div>
+          <h3 class="font-display text-base font-bold text-white mb-1.5">DP / Pembayaran</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Konfirmasi deal harga dan lakukan pembayaran mudah melalui rekening <strong class="text-zinc-200">BSI</strong> atau <strong class="text-zinc-200">DANA</strong>.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5">
+          <div class="font-mono-code text-xs text-emerald-400 mb-2">LANGKAH 04</div>
+          <h3 class="font-display text-base font-bold text-white mb-1.5">Proses & Selesai</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Order langsung dikerjakan manual. File hasil dikirim via Google Drive/WA, atau akun game diserahkan kembali.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN FAQ (PERTANYAAN UMUM)                              -->
+    <!-- ========================================================= -->
+    <section class="reveal-on-scroll mb-12">
+      <div class="mb-6">
+        <div class="font-mono-code text-xs text-sky-400 mb-1.5">FAQ // PERTANYAAN UMUM</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Sering Ditanyakan</h2>
+        <p class="text-zinc-400 text-xs sm:text-sm mt-1">Jawaban cepat seputar keamanan akun, revisi, dan estimasi pengerjaan.</p>
+      </div>
+
+      <div class="space-y-3" id="faq-container">
+        <!-- FAQ 1 -->
+        <div class="surface-card rounded-xl overflow-hidden">
+          <button type="button" onclick="toggleFAQ(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+            <span class="text-sm font-semibold text-white">Apakah jasa joki game di sini aman dari banned atau hack?</span>
+            <span id="faq-icon-1" class="font-mono-code text-zinc-400 text-lg transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-ans-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/70 pt-3">
+            100% aman. Semua pengerjaan dilakukan secara <strong class="text-zinc-200">manual oleh tangan manusia</strong> tanpa cheat, script, atau aplikasi pihak ketiga. Data login hanya dipakai selama proses pengerjaan dan tidak pernah dibagikan ke pihak mana pun.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="surface-card rounded-xl overflow-hidden">
+          <button type="button" onclick="toggleFAQ(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+            <span class="text-sm font-semibold text-white">Bagaimana jika saat joki rank Honor of Kings bintangnya malah turun?</span>
+            <span id="faq-icon-2" class="font-mono-code text-zinc-400 text-lg transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-ans-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/70 pt-3">
+            Ada garansi penuh: <strong class="text-zinc-200">bintang yang turun akan diganti kembali</strong> sampai mencapai target bintang yang sudah disepakati. Untuk layanan mabar/gendong, match yang kalah juga tidak dihitung (gratis).
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="surface-card rounded-xl overflow-hidden">
+          <button type="button" onclick="toggleFAQ(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+            <span class="text-sm font-semibold text-white">Berapa lama pengerjaan edit video tugas atau desain grafis, dan bisa revisi?</span>
+            <span id="faq-icon-3" class="font-mono-code text-zinc-400 text-lg transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-ans-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/70 pt-3">
+            Estimasi normal adalah <strong class="text-zinc-200">1–2 hari kerja</strong> tergantung durasi dan kerumitan bahan. Kalau butuh cepat untuk <strong class="text-zinc-200">deadline mepet (kejar tayang hari itu juga)</strong>, silakan kabari di awal lewat WhatsApp. Setiap pesanan sudah termasuk <strong class="text-zinc-200">gratis 2x revisi ringan</strong>.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="surface-card rounded-xl overflow-hidden">
+          <button type="button" onclick="toggleFAQ(4)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+            <span class="text-sm font-semibold text-white">Metode pembayaran apa saja yang tersedia?</span>
+            <span id="faq-icon-4" class="font-mono-code text-zinc-400 text-lg transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-ans-4" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/70 pt-3">
+            Saat ini pembayaran mendukung transfer <strong class="text-zinc-200">Bank Syariah Indonesia (BSI)</strong> dan e-wallet <strong class="text-zinc-200">DANA</strong>. Untuk order nominal besar, bisa memakai sistem DP 50% di awal dan pelunasan setelah hasil selesai.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- RATING BINTANG & KOLOM KOMENTAR + BALASAN                 -->
+    <!-- ========================================================= -->
+    <section id="feedback-section" class="reveal-on-scroll surface-card rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-6 mb-6 gap-4">
+        <div>
+          <div class="font-mono-code text-xs text-amber-400 mb-1.5">FEEDBACK // RATING & KOMENTAR</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Kasih Rating & Masukan untuk Rize.ID</h2>
+          <p class="text-zinc-400 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-2xl">
+            Pernah order edit video, desain, atau joki game di sini, atau sekadar mampir melihat-lihat? Bantu tinggalkan rating bintang beserta saran dan kritik singkat supaya layanan Rize.ID makin rapi ke depannya.
+          </p>
+        </div>
+
+        <!-- Ringkasan Skor -->
+        <div class="shrink-0 px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-left sm:text-right">
+          <div class="font-mono-code text-[11px] text-zinc-400">RATA-RATA RATING</div>
+          <div class="flex items-center sm:justify-end gap-1.5 mt-0.5">
+            <span id="avg-rating-score" class="font-display text-2xl font-bold text-white">-</span>
+            <span class="text-amber-400 text-base">★★★★★</span>
+          </div>
+          <div id="total-reviews-count" class="font-mono-code text-[11px] text-zinc-500 mt-0.5">0 Ulasan</div>
+        </div>
+      </div>
+
+      <!-- Form Kirim Komentar & Rating -->
+      <form onsubmit="submitComment(event)" class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-4 sm:p-5 mb-8 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Nama / Panggilan</label>
+            <input type="text" id="input-name" placeholder="Contoh: Raka / Anonim" required
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#0c0c0f] border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Layanan / Kategori</label>
+            <select id="input-service"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#0c0c0f] border border-zinc-800 text-sm text-white focus:outline-none focus:border-zinc-600">
+              <option value="Pengunjung Web">Pengunjung Web (Saran & Kritik)</option>
+              <option value="Edit Video Tugas">Edit Video Tugas</option>
+              <option value="Desain Grafis / PPT">Desain Grafis / Slide PPT</option>
+              <option value="Joki Genshin Impact">Joki Genshin Impact</option>
+              <option value="Joki / Privilege HOK">Joki / Privilege Honor of Kings</option>
+              <option value="Joki Honkai: Star Rail">Joki Honkai: Star Rail</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pilih Rating Bintang -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg bg-[#0c0c0f] border border-zinc-800/90">
+          <div>
+            <span class="text-xs font-semibold text-zinc-300">Rating Kepuasan:</span>
+            <span id="star-label" class="font-mono-code text-xs text-amber-300 ml-2">★★★★★ (5/5 - Sangat Puas)</span>
+          </div>
+          <div class="flex items-center gap-1" id="star-buttons">
+            <button type="button" onclick="setRating(1)" class="star-btn text-2xl text-amber-400">★</button>
+            <button type="button" onclick="setRating(2)" class="star-btn text-2xl text-amber-400">★</button>
+            <button type="button" onclick="setRating(3)" class="star-btn text-2xl text-amber-400">★</button>
+            <button type="button" onclick="setRating(4)" class="star-btn text-2xl text-amber-400">★</button>
+            <button type="button" onclick="setRating(5)" class="star-btn text-2xl text-amber-400">★</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Komentar, Saran, atau Kritik</label>
+          <textarea id="input-text" rows="3" placeholder="Tulis kesan order, saran fitur web, atau kritik layanan di sini..." required
+            class="w-full px-3.5 py-2.5 rounded-lg bg-[#0c0c0f] border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-600"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+            <input type="checkbox" id="is-admin-post" class="rounded bg-zinc-900 border-zinc-700 text-emerald-400">
+            <span>Posting sebagai <strong class="text-emerald-400">Admin (Rize)</strong></span>
+          </label>
+
+          <button type="submit" class="btn-ripple px-5 py-2.5 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold">
+            Kirim Komentar & Rating
+          </button>
+        </div>
+      </form>
+
+      <!-- Daftar Komentar & Balasan -->
+      <div id="comments-list" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 2: CREATIVE STUDIO & PORTOFOLIO                      -->
+  <!-- ========================================================= -->
+  <main id="page-creative" class="page-section hidden flex-grow max-w-5xl w-full mx-auto px-5 py-10">
+    
+    <!-- Header Section -->
+    <div class="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between pb-8 border-b border-zinc-800 gap-4 mb-8">
+      <div>
+        <div class="font-mono-code text-xs text-zinc-400 mb-2">DIVISI 01 // CREATIVE & PORTOFOLIO</div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">Portofolio & Jasa Kreatif</h1>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="filterPortfolio('all', this)" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-zinc-950">Semua</button>
+        <button onclick="filterPortfolio('video', this)" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white">Video Tugas</button>
+        <button onclick="filterPortfolio('desain', this)" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white">Desain</button>
+      </div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+      <!-- Card 1: Video Tugas -->
+      <div class="reveal-on-scroll portfolio-item surface-card rounded-2xl p-4 flex flex-col justify-between" data-category="video">
+        <div>
+          <img src="Screenshot_20261211_144925.jpg" alt="Edit Video Tugas" class="w-full aspect-[4/3] object-cover rounded-xl border border-zinc-800 mb-4">
+          <span class="font-mono-code text-[11px] text-zinc-400">VIDEO EDITING</span>
+          <h3 class="font-display font-bold text-lg text-white mt-0.5">Edit Video Tugas Kuliah / Sekolah</h3>
+          <p class="text-zinc-400 text-xs mt-2 leading-relaxed">
+            Editing multi-layer rapi untuk video presentasi kelompok, dokumenter, wawancara, hingga tugas akhir dengan subtitle jelas.
+          </p>
+        </div>
+        <button onclick="orderWA('Edit Video Tugas')" class="btn-ripple mt-5 w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white">
+          Pesan Jasa Video Tugas ↗
+        </button>
+      </div>
+
+      <!-- Card 2: Desain Poster -->
+      <div class="reveal-on-scroll portfolio-item surface-card rounded-2xl p-4 flex flex-col justify-between" data-category="desain">
+        <div>
+          <img src="IMG-20261211-WA0081.jpg" alt="Desain Poster Promo & Pricelist" class="w-full aspect-[4/5] object-cover rounded-xl border border-zinc-800 mb-4">
+          <span class="font-mono-code text-[11px] text-zinc-400">GRAPHIC DESIGN</span>
+          <h3 class="font-display font-bold text-lg text-white mt-0.5">Desain Poster Promo & Pricelist</h3>
+          <p class="text-zinc-400 text-xs mt-2 leading-relaxed">
+            Visual promosi produk UMKM, pricelist joki game, poster acara kampus, dan banner media sosial siap unggah.
+          </p>
+        </div>
+        <button onclick="orderWA('Desain Poster Promo / Pricelist')" class="btn-ripple mt-5 w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white">
+          Pesan Desain Poster ↗
+        </button>
+      </div>
+
+      <!-- Card 3: Carousel / PPT -->
+      <div class="reveal-on-scroll portfolio-item surface-card rounded-2xl p-4 flex flex-col justify-between" data-category="desain">
+        <div>
+          <img src="IMG-20261211-WA0080.jpg" alt="Slide PPT & Feed IG" class="w-full aspect-[4/5] object-cover rounded-xl border border-zinc-800 mb-4">
+          <span class="font-mono-code text-[11px] text-zinc-400">PRESENTATION & FEED</span>
+          <h3 class="font-display font-bold text-lg text-white mt-0.5">Slide PPT Estetik & Feed IG</h3>
+          <p class="text-zinc-400 text-xs mt-2 leading-relaxed">
+            Desain microblog carousel untuk kampanye media sosial maupun slide presentasi kuliah yang bersih dan mudah dibaca.
+          </p>
+        </div>
+        <button onclick="orderWA('Desain Feed IG / Slide PPT')" class="btn-ripple mt-5 w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white">
+          Pesan Desain Feed / PPT ↗
+        </button>
+      </div>
+    </div>
+
+    <!-- Pricelist Creative -->
+    <div class="mb-6 reveal-on-scroll">
+      <h2 class="font-display text-2xl font-bold text-white mb-1">Daftar Harga Jasa Kreatif</h2>
+      <p class="text-zinc-400 text-sm mb-6">Harga bersahabat untuk mahasiswa & UMKM, termasuk 2x revisi ringan.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="reveal-on-scroll surface-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-mono-code text-xs text-zinc-400">DESAIN GRAFIS</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1">Poster / Pricelist / Feed</h3>
+            <div class="font-mono-code text-2xl font-bold text-white mt-3"><span class="text-xs font-normal text-zinc-400 mr-1.5">Mulai</span>Rp 20.000</div>
+            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
+              <li>• File resolusi tinggi (JPG / PNG)</li>
+              <li>• Gratis 2x revisi ringan</li>
+              <li>• Estimasi pengerjaan 1–2 hari</li>
+            </ul>
+          </div>
+          <button onclick="orderWA('Desain Poster / Pricelist / Feed')" class="btn-ripple mt-6 w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">
+            Order Desain
+          </button>
+        </div>
+
+        <div class="reveal-on-scroll surface-card rounded-2xl p-6 border-zinc-600 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs text-emerald-400">PALING DICARI</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mt-1">Edit Video Tugas</h3>
+            <div class="font-mono-code text-2xl font-bold text-white mt-3"><span class="text-xs font-normal text-zinc-400 mr-1.5">Mulai</span>Rp 30.000</div>
+            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
+              <li>• Presentasi, dokumenter & wawancara</li>
+              <li>• Cutting rapi, subtitle & audio bersih</li>
+              <li>• Terima deadline mepet</li>
+            </ul>
+          </div>
+          <button onclick="orderWA('Edit Video Tugas')" class="btn-ripple mt-6 w-full py-2.5 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold">
+            Order Edit Video
+          </button>
+        </div>
+
+        <div class="reveal-on-scroll surface-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-mono-code text-xs text-zinc-400">PRESENTASI</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1">Desain Slide PPT</h3>
+            <div class="font-mono-code text-2xl font-bold text-white mt-3"><span class="text-xs font-normal text-zinc-400 mr-1.5">Mulai</span>Rp 25.000</div>
+            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
+              <li>• Layout bersih & modern</li>
+              <li>• File PPTX / PDF siap presentasi</li>
+              <li>• Cocok untuk seminar & sidang</li>
+            </ul>
+          </div>
+          <button onclick="orderWA('Desain Slide PPT')" class="btn-ripple mt-6 w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">
+            Order Desain PPT
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 3: GAME SERVICES (GENSHIN, HOK + KALKULATOR & HSR)   -->
+  <!-- ========================================================= -->
+  <main id="page-game" class="page-section hidden flex-grow max-w-5xl w-full mx-auto px-5 py-10">
+    
+    <!-- Header Section -->
+    <div class="reveal-on-scroll pb-8 border-b border-zinc-800 mb-8">
+      <div class="font-mono-code text-xs text-zinc-400 mb-2">DIVISI 02 // GAME SERVICES • MANUAL 100%</div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">Jasa Joki & Slot Privilege</h1>
+      <p class="text-zinc-400 text-sm mt-1">Harga terjangkau ramah kantong pelajar. Pembayaran via BSI & DANA.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 items-start">
+      
+      <!-- KARTU 1: GENSHIN IMPACT (Color Match: Astral Sky Blue) -->
+      <div class="reveal-on-scroll genshin-surface rounded-2xl p-6 sm:p-7">
+        <div class="flex items-center gap-4 pb-5 border-b border-zinc-800">
+          <img src="Genshin_Impact.webp" alt="Genshin Impact Icon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-sky-400/30 shrink-0">
+          <div>
+            <span class="font-mono-code inline-block px-2 py-0.5 rounded bg-sky-500/15 text-[10px] font-semibold text-sky-300 mb-1">OPEN SLOT</span>
+            <h2 class="font-display text-2xl font-bold text-white">Genshin Impact</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Rawat Akun • Quest & Event • Farming & Build</p>
+          </div>
+        </div>
+
+        <div class="my-5 p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300 leading-relaxed">
+          <strong class="text-sky-300">Catatan:</strong> Tidak menerima jasa eksplorasi map/chest maupun farming Primogem hingga target jumlah tertentu.
+        </div>
+
+        <div class="space-y-5">
+          <!-- Rawat Akun -->
+          <div>
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-sky-400 mb-2">01. Rawat Akun (Daily & Resin)</h3>
+            <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Mingguan / 7 Hari Full</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 25.000</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-200">Bulanan / 30 Hari Full</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 80.000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quest & Event -->
+          <div>
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-sky-400 mb-2">02. Quest & Event</h3>
+            <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Daily Quest</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 3.000 / hari</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Event (Lengkap)</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 35.000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Quest Archon</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 50.000 / Chapter</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-200">Quest Karakter</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 10.000 / Karakter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Farming & Build -->
+          <div>
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-sky-400 mb-2">03. Farming & Build</h3>
+            <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Weekly Boss</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 5.000 / Boss</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Material Boss (Ascension)</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 4.000 / Boss</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Farming Local Speciality</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 15.000 / 100 buah</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-200">Build Full</span>
+                <span class="font-mono-code font-semibold text-sky-300">Rp 80.000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="orderWA('Joki Genshin Impact')" class="btn-ripple mt-6 w-full py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-zinc-950 text-sm font-bold">
+          Order Joki Genshin via WhatsApp ↗
+        </button>
+      </div>
+
+      <!-- KARTU 2: HONKAI: STAR RAIL (Color Match: Cosmic Violet & Astral Indigo) -->
+      <div class="reveal-on-scroll hsr-surface rounded-2xl p-6 sm:p-7">
+        <div class="flex items-center gap-4 pb-5 border-b border-zinc-800">
+          <img src="Honkai_Star_Rail_App.webp" alt="Honkai Star Rail Icon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-violet-400/35 shrink-0">
+          <div>
+            <span class="font-mono-code inline-block px-2 py-0.5 rounded bg-violet-500/15 text-[10px] font-semibold text-violet-300 mb-1">OPEN SLOT</span>
+            <h2 class="font-display text-2xl font-bold text-white">Honkai: Star Rail</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Rawat Akun • Quest • Build Char • Event</p>
+          </div>
+        </div>
+
+        <div class="my-5 p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300 leading-relaxed">
+          <strong class="text-violet-300">Info Joki HSR:</strong> Dikerjakan 100% manual (Daily Training, Trailblaze Power, Quest, hingga Build Karakter & Event).
+        </div>
+
+        <div class="space-y-5">
+          <!-- Rawat Akun -->
+          <div>
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-violet-400 mb-2">01. Rawat Akun</h3>
+            <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">1 Hari</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 2.500</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">1 Minggu</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 15.000</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-200">1 Bulan</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 65.000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quest -->
+          <div>
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-violet-400 mb-2">02. Quest</h3>
+            <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Main Quest</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 4.000 / Chapter</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Continue Quest</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 15.000 Full</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Quest Bersama</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 12.000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Side Quest</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 3.000</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-200">All Quest</span>
+                <span class="font-mono-code font-semibold text-emerald-400">Rp 150.000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Build Char -->
+          <div>
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-violet-400 mb-2">03. Build Char</h3>
+            <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Relic</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 25.000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Trace</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 12.000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Leveling</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 10.000 – 55.000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Weapon (Light Cone)</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 5.000 – 50.000</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-200">Full Build</span>
+                <span class="font-mono-code font-semibold text-emerald-400">Rp 125.000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event -->
+          <div>
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-violet-400 mb-2">04. Event</h3>
+            <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Big Event</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 20.000 – 60.000</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Mini Event</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 20.000 – 25.000</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-200">Nostalgia Event</span>
+                <span class="font-mono-code font-semibold text-violet-300">Rp 15.000 – 25.000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="orderWA('Joki Honkai: Star Rail (HSR)')" class="btn-ripple mt-6 w-full py-3.5 rounded-xl bg-violet-400 hover:bg-violet-300 text-zinc-950 text-sm font-bold">
+          Order Joki HSR via WhatsApp ↗
+        </button>
+      </div>
+
+      <!-- KARTU 3: HONOR OF KINGS (Color Match: Crimson & Amber Gold) -->
+      <div class="reveal-on-scroll hok-surface rounded-2xl p-6 sm:p-7 lg:col-span-2">
+        <div class="flex items-center gap-4 pb-5 border-b border-zinc-800">
+          <img src="unnamed.png" alt="Honor of Kings Icon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-amber-400/35 shrink-0">
+          <div>
+            <span class="font-mono-code inline-block px-2 py-0.5 rounded bg-amber-500/15 text-[10px] font-semibold text-amber-300 mb-1">OPEN SLOT</span>
+            <h2 class="font-display text-2xl font-bold text-white">Honor of Kings</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Joki Rank (Jungle / Clash) • Skin Privilege • Kalkulator Rank</p>
+          </div>
+        </div>
+
+        <div class="my-5 p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300 leading-relaxed">
+          <strong class="text-amber-300">Info Joki:</strong> Role utama <strong>Jungle / Clash Lane</strong>, push maksimal sampai <strong>Grandmaster</strong>. 100% main manual, bintang turun diganti.
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+          <!-- Kolom Kiri HOK: Slot Skin Privilege + Mabar -->
+          <div class="space-y-5">
+            <!-- Slot Skin Privilege -->
+            <div>
+              <h3 class="font-mono-code text-xs uppercase tracking-wider text-amber-400 mb-2">01. Slot Skin Privilege (7 Hari)</h3>
+              <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2.5">
+                <p class="text-xs text-zinc-300 leading-relaxed">
+                  Pengen nyobain skin-skin keren di <em>match</em>, pamer ke temen mabar, atau sekadar direkam buat di-<strong>jedag-jedug</strong>-in? Ambil slot privilege aja, hemat di kantong.
+                </p>
+                <div class="flex justify-between items-center pt-2 border-t border-zinc-800 text-xs sm:text-sm">
+                  <span class="text-zinc-200 font-medium">1 Slot Privilege (Mingguan)</span>
+                  <span class="font-mono-code font-semibold text-amber-300">Rp 5.000 / slot</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mabar / Gendong -->
+            <div>
+              <h3 class="font-mono-code text-xs uppercase tracking-wider text-amber-400 mb-2">03. Mabar / Gendong Rank</h3>
+              <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-zinc-200">Mabar Ranked (Min. 3 Match)</span>
+                  <span class="font-mono-code font-semibold text-amber-300">Rp 2.500 / match</span>
+                </div>
+                <p class="text-[11px] text-emerald-400/95 pt-1.5 border-t border-zinc-800/80">
+                  ✓ Jika match kalah tidak dihitung / <strong>gratis</strong> (hanya bayar match yang menang).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan HOK: Joki Rank Harga Pelajar -->
+          <div>
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-amber-400 mb-2">02. Joki Rank (Max Grandmaster)</h3>
+            <div class="bg-zinc-900/70 rounded-xl p-3.5 border border-zinc-800/90 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Bronze – Gold</span>
+                <span class="font-mono-code font-semibold text-amber-300">Rp 1.000 / bintang</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Platinum</span>
+                <span class="font-mono-code font-semibold text-amber-300">Rp 1.500 / bintang</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Diamond</span>
+                <span class="font-mono-code font-semibold text-amber-300">Rp 2.000 / bintang</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-zinc-800">
+                <span class="text-zinc-200">Master → Grandmaster</span>
+                <span class="font-mono-code font-semibold text-amber-300">Rp 3.000 / bintang</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-200">Paket Master V → Grandmaster</span>
+                <span class="font-mono-code font-semibold text-emerald-400">Rp 60.000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KALKULATOR ESTIMASI HARGA JOKI HOK -->
+        <div class="bg-[#0c0c0f] border border-amber-500/30 rounded-2xl p-4 sm:p-5 mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-zinc-800">
+            <div>
+              <span class="font-mono-code text-[11px] text-amber-400">KALKULATOR ESTIMASI // HONOR OF KINGS</span>
+              <h3 class="font-display text-base sm:text-lg font-bold text-white">Hitung Estimasi Biaya Naik Rank</h3>
+            </div>
+            <span class="font-mono-code text-[11px] text-zinc-400">Otomatis hitung per bintang</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Tier Rank Saat Ini</label>
+              <select id="hok-tier-select" onchange="calculateHOK()"
+                class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="1000" data-name="Bronze – Gold">Bronze – Gold (Rp 1.000/★)</option>
+                <option value="1500" data-name="Platinum">Platinum (Rp 1.500/★)</option>
+                <option value="2000" data-name="Diamond" selected>Diamond (Rp 2.000/★)</option>
+                <option value="3000" data-name="Master → Grandmaster">Master → Grandmaster (Rp 3.000/★)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Target Bintang / Match</label>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="adjustHokStars(-1)" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-base shrink-0">−</button>
+                <input type="number" id="hok-star-count" value="5" min="1" max="50" oninput="calculateHOK()"
+                  class="w-full h-10 text-center rounded-xl bg-zinc-900 border border-zinc-700 font-mono-code text-sm font-bold text-white focus:outline-none focus:border-amber-400">
+                <button type="button" onclick="adjustHokStars(1)" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-base shrink-0">+</button>
+              </div>
+            </div>
+
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-4 py-2 flex flex-col justify-center">
+              <span class="font-mono-code text-[10px] text-zinc-400">ESTIMASI TOTAL BIAYA</span>
+              <span id="hok-total-price" class="font-mono-code text-xl font-bold text-amber-300">Rp 10.000</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+            <p class="text-[11px] text-zinc-400">
+              *Jika naik lintas tier (misal Diamond ke Master), tarif mengikuti tier masing-masing atau ambil paket hemat.
+            </p>
+            <button type="button" onclick="orderCalculatedHOK()" class="btn-ripple shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-bold">
+              Pesan Sesuai Hitungan ↗
+            </button>
+          </div>
+        </div>
+
+        <button onclick="orderWA('Joki / Slot Privilege Honor of Kings')" class="btn-ripple w-full py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-amber-400/30 text-amber-300 text-sm font-bold">
+          Order Manual / Booking Slot Privilege ↗
+        </button>
+      </div>
+
+      <!-- BANNER INFORMASI: GAME LAIN MENYUSUL -->
+      <div class="reveal-on-scroll lg:col-span-2 rounded-2xl border border-dashed border-zinc-700/80 bg-zinc-900/40 p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono-code text-[11px] text-emerald-400 mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            COMING SOON // EKSPANSI LAYANAN
+          </div>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-white">Game Lainnya Menyusul</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed max-w-2xl">
+            Layanan untuk game lain akan dibuka menyusul setelah worker spesialisnya siap. Di Rize.ID, <strong class="text-zinc-200">setiap game ditangani oleh worker masing-masing</strong> agar pengerjaan tetap maksimal dan akun tetap aman.
+          </p>
+        </div>
+
+        <button onclick="orderWA('Request / Tanya Layanan Game Lain')" class="btn-ripple shrink-0 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200">
+          Request Game via WA ↗
+        </button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 4: TENTANG DEVELOPER & KREATOR (HALAMAN TERPISAH)    -->
+  <!-- ========================================================= -->
+  <main id="page-about" class="page-section hidden flex-grow max-w-5xl w-full mx-auto px-5 py-10 sm:py-14">
+
+    <!-- Header Section -->
+    <div class="reveal-on-scroll pb-8 border-b border-zinc-800 mb-8">
+      <div class="font-mono-code text-xs text-emerald-400 mb-2">PROFILE // TENTANG DEVELOPER & KREATOR</div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">Di Balik Layar Rize.ID</h1>
+      <p class="text-zinc-400 text-sm mt-1">Profil singkat, latar belakang pendidikan, dan fokus keahlian.</p>
+    </div>
+
+    <!-- Main Profile Card -->
+    <div class="reveal-on-scroll surface-card rounded-2xl p-6 sm:p-9 mb-6">
+      <div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
+        
+        <!-- Foto Profil Mirroring -->
+        <div class="w-44 h-52 sm:w-48 sm:h-60 shrink-0 rounded-2xl overflow-hidden border border-zinc-700/80 bg-zinc-900 shadow-lg">
+          <img src="IMG_20261012_084744.jpg" alt="Umar (Rize)" class="w-full h-full object-cover object-center">
+        </div>
+
+        <!-- Bio & Keahlian -->
+        <div class="flex-1 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 font-mono-code text-[11px] text-zinc-300 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            CREATOR & DEVELOPER
+          </div>
+
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Umar <span class="text-zinc-400 font-normal">(Rize)</span></h2>
+          <p class="font-mono-code text-xs text-zinc-400 mt-1 mb-5">
+            Mahasiswa Komunikasi Penyiaran Islam • UIN Ar-Raniry Banda Aceh
+          </p>
+
+          <p class="text-zinc-300 text-sm leading-relaxed mb-6">
+            Aktif di bidang produksi media visual, editing video, dan komunitas gaming (<strong class="text-white">Zaza Rize</strong>). Melalui <strong class="text-white">Rize.ID</strong>, saya membantu mahasiswa, UMKM, maupun sesama gamer menyelesaikan kebutuhan konten digital secara rapi dan tepat waktu, mulai dari editing video tugas, desain publikasi, hingga layanan rawat akun & joki game secara manual.
+          </p>
+
+          <!-- Tags Keahlian & Tools -->
+          <div class="mb-6">
+            <div class="font-mono-code text-[11px] uppercase tracking-wider text-zinc-500 mb-2.5">Keahlian & Tools</div>
+            <div class="flex flex-wrap justify-center md:justify-start gap-2">
+              <span class="font-mono-code text-xs px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200">Video Editing (Alight Motion)</span>
+              <span class="font-mono-code text-xs px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200">Graphic Design (Canva)</span>
+              <span class="font-mono-code text-xs px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200">Soundman / Field Recorder (Zoom H8)</span>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-zinc-800/80 flex flex-wrap items-center justify-center md:justify-between gap-3">
+            <span class="text-xs text-zinc-400">Domisili: <strong class="text-zinc-200">Banda Aceh, Aceh</strong> (Open Online Project)</span>
+            <button onclick="orderWA('Halo Umar (Rize), saya ingin diskusi project / layanan')" class="btn-ripple px-5 py-2.5 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold">
+              Hubungi via WhatsApp ↗
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Quick Navigation Back -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <button onclick="navigateTo('creative')" class="reveal-on-scroll surface-card rounded-xl p-4 text-left flex items-center justify-between group">
+        <div>
+          <div class="font-mono-code text-[11px] text-zinc-500">LIHAT KARYA</div>
+          <div class="text-sm font-bold text-white mt-0.5">Creative Studio & Portofolio</div>
+        </div>
+        <span class="text-zinc-500 group-hover:text-white transition">→</span>
+      </button>
+
+      <button onclick="navigateTo('game')" class="reveal-on-scroll surface-card rounded-xl p-4 text-left flex items-center justify-between group">
+        <div>
+          <div class="font-mono-code text-[11px] text-zinc-500">CEK PRICELIST</div>
+          <div class="text-sm font-bold text-white mt-0.5">Game Services (Genshin, HOK & HSR)</div>
+        </div>
+        <span class="text-zinc-500 group-hover:text-white transition">→</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Floating WhatsApp Button (Pojok Kanan Bawah) -->
+  <button onclick="orderWA('Tanya Layanan Rize.ID')" aria-label="Chat WhatsApp Rize.ID"
+    class="btn-ripple fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow-lg shadow-emerald-950/50 border border-emerald-300/40">
+    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.664-1.037-5.168-2.921-7.052A9.903 9.903 0 0 0 12.031 2zm5.822 14.253c-.246.691-1.432 1.323-1.984 1.406-.508.076-1.151.108-1.857-.116-.429-.136-.979-.318-1.685-.623-2.966-1.281-4.903-4.268-5.051-4.465-.148-.197-1.206-1.604-1.206-3.06 0-1.456.763-2.172 1.034-2.468.271-.296.591-.37.788-.37.197 0 .394.002.567.01.182.009.426-.069.666.508.246.591.837 2.047.911 2.195.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.172-.311.385-.444.517-.148.148-.302.308-.13.604.172.296.766 1.264 1.645 2.047 1.13 1.008 2.083 1.32 2.379 1.468.296.148.468.123.641-.074.172-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.725.813 2.021.961.296.148.493.222.567.345.074.123.074.714-.172 1.405z"/>
+    </svg>
+    <span>Chat WhatsApp</span>
+  </button>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-zinc-800/80 py-6 mt-auto">
+    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+      <span>© 2026 <strong class="text-zinc-300">RIZE.ID</strong> | Umar (Rize)</span>
+      <span class="font-mono-code">BSI • DANA • WHATSAPP</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Script -->
+  <script>
+    const NOMOR_WA = "62895384409043";
+    let isDrawerOpen = false;
+    let currentRating = 5;
+
+    // Penyimpanan Komentar
+    const STORAGE_KEY = "rize_id_comments_v2";
+    let commentsData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    function saveComments() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(commentsData));
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Format Rupiah
+    function formatRupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    // Kalkulator HOK
+    function adjustHokStars(delta) {
+      const input = document.getElementById("hok-star-count");
+      if (!input) return;
+      let val = parseInt(input.value, 10) || 1;
+      val = Math.min(50, Math.max(1, val + delta));
+      input.value = val;
+      calculateHOK();
+    }
+
+    function calculateHOK() {
+      const select = document.getElementById("hok-tier-select");
+      const input = document.getElementById("hok-star-count");
+      const output = document.getElementById("hok-total-price");
+      if (!select || !input || !output) return;
+
+      const rate = parseInt(select.value, 10) || 2000;
+      let stars = parseInt(input.value, 10);
+      if (isNaN(stars) || stars < 1) stars = 1;
+      if (stars > 50) stars = 50;
+
+      const total = rate * stars;
+      output.textContent = formatRupiah(total);
+    }
+
+    function orderCalculatedHOK() {
+      const select = document.getElementById("hok-tier-select");
+      const input = document.getElementById("hok-star-count");
+      const tierName = select.options[select.selectedIndex].dataset.name;
+      const rate = parseInt(select.value, 10) || 2000;
+      const stars = Math.max(1, parseInt(input.value, 10) || 1);
+      const total = formatRupiah(rate * stars);
+
+      const text = `Halo Rize! Saya mau order *Joki Rank Honor of Kings*:\n• Tier: *${tierName}*\n• Jumlah: *${stars} Bintang*\n• Estimasi Biaya: *${total}*\n\nBoleh info slotnya?`;
+      window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    // FAQ Toggle
+    function toggleFAQ(id) {
+      const ans = document.getElementById(`faq-ans-${id}`);
+      const icon = document.getElementById(`faq-icon-${id}`);
+      if (!ans || !icon) return;
+
+      const isHidden = ans.classList.contains("hidden");
+      if (isHidden) {
+        ans.classList.remove("hidden");
+        icon.textContent = "−";
+      } else {
+        ans.classList.add("hidden");
+        icon.textContent = "+";
+      }
+    }
+
+    // Scroll Reveal Observer
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add("is-visible");
+          }, idx * 50);
+          scrollObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+
+    function initScrollAnimations(scope = document) {
+      const elements = scope.querySelectorAll(".reveal-on-scroll");
+      elements.forEach(el => {
+        el.classList.remove("is-visible");
+        scrollObserver.observe(el);
+      });
+    }
+
+    // Ripple Click Effect for Buttons
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest(".btn-ripple");
+      if (!btn) return;
+
+      const rect = btn.getBoundingClientRect();
+      const circle = document.createElement("span");
+      const diameter = Math.max(rect.width, rect.height);
+      const radius = diameter / 2;
+
+      circle.style.width = circle.style.height = `${diameter}px`;
+      circle.style.left = `${e.clientX - rect.left - radius}px`;
+      circle.style.top = `${e.clientY - rect.top - radius}px`;
+      circle.classList.add("ripple-circle");
+
+      const existing = btn.querySelector(".ripple-circle");
+      if (existing) existing.remove();
+
+      btn.appendChild(circle);
+      setTimeout(() => circle.remove(), 550);
+    });
+
+    function renderComments() {
+      const container = document.getElementById("comments-list");
+      const avgEl = document.getElementById("avg-rating-score");
+      const countEl = document.getElementById("total-reviews-count");
+      if (!container) return;
+
+      if (commentsData.length === 0) {
+        if (avgEl) avgEl.textContent = "-";
+        if (countEl) countEl.textContent = "0 Ulasan";
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-zinc-800 bg-zinc-900/30">
+            <p class="text-xs sm:text-sm text-zinc-400">Belum ada ulasan atau komentar masuk.</p>
+            <p class="font-mono-code text-[11px] text-zinc-500 mt-1">Jadilah yang pertama memberikan rating & masukan di atas!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const totalRating = commentsData.reduce((sum, item) => sum + item.rating, 0);
+      const avg = (totalRating / commentsData.length).toFixed(1);
+      if (avgEl) avgEl.textContent = avg;
+      if (countEl) countEl.textContent = `${commentsData.length} Ulasan`;
+
+      container.innerHTML = commentsData.map(item => {
+        const starsStr = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+        const adminBadge = item.isAdmin
+          ? `<span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">ADMIN • RIZE</span>`
+          : `<span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400">${escapeHTML(item.service)}</span>`;
+
+        const repliesHTML = (item.replies || []).map(rep => `
+          <div class="mt-3 ml-4 sm:ml-7 pl-3.5 border-l-2 ${rep.isAdmin ? 'border-emerald-500/50' : 'border-zinc-700'} bg-zinc-900/50 rounded-r-xl p-3">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-xs font-bold text-white">${escapeHTML(rep.name)}</span>
+              ${rep.isAdmin ? '<span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">ADMIN • RIZE</span>' : ''}
+              <span class="font-mono-code text-[10px] text-zinc-500">${escapeHTML(rep.date)}</span>
+            </div>
+            <p class="text-xs text-zinc-300 leading-relaxed">${escapeHTML(rep.text)}</p>
+          </div>
+        `).join("");
+
+        return `
+          <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-white">${escapeHTML(item.name)}</span>
+                ${adminBadge}
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-amber-400 text-xs tracking-wider">${starsStr}</span>
+                <span class="font-mono-code text-[10px] text-zinc-500">${escapeHTML(item.date)}</span>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escapeHTML(item.text)}</p>
+
+            <!-- Tombol Balas -->
+            <div class="mt-3 flex items-center gap-3">
+              <button type="button" onclick="toggleReplyForm(${item.id})" class="font-mono-code text-[11px] text-zinc-400 hover:text-white">
+                ↳ Balas komentar ini
+              </button>
+            </div>
+
+            <!-- Form Balasan -->
+            <form id="reply-form-${item.id}" onsubmit="submitReply(event, ${item.id})" class="hidden mt-3 ml-4 sm:ml-7 p-3 rounded-xl bg-[#0c0c0f] border border-zinc-800 space-y-2.5">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="reply-name-${item.id}" placeholder="Nama kamu (misal: Umar / Pengunjung)" required
+                  class="flex-1 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none">
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 px-1 cursor-pointer select-none">
+                  <input type="checkbox" id="reply-admin-${item.id}" checked class="rounded bg-zinc-900 border-zinc-700">
+                  <span>Balas sebagai <strong class="text-emerald-400">Admin</strong></span>
+                </label>
+              </div>
+              <div class="flex gap-2">
+                <input type="text" id="reply-text-${item.id}" placeholder="Tulis balasan di sini..." required
+                  class="flex-1 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none">
+                <button type="submit" class="btn-ripple px-3.5 py-1.5 rounded-lg bg-white text-zinc-950 text-xs font-bold hover:bg-zinc-200">
+                  Kirim
+                </button>
+              </div>
+            </form>
+
+            ${repliesHTML}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function submitComment(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("input-name");
+      const serviceInput = document.getElementById("input-service");
+      const textInput = document.getElementById("input-text");
+      const adminCheck = document.getElementById("is-admin-post");
+
+      const newComment = {
+        id: Date.now(),
+        name: nameInput.value.trim() || "Anonim",
+        service: serviceInput.value,
+        rating: currentRating,
+        text: textInput.value.trim(),
+        date: "Baru saja",
+        isAdmin: adminCheck.checked,
+        replies: []
+      };
+
+      commentsData.unshift(newComment);
+      saveComments();
+      renderComments();
+
+      nameInput.value = "";
+      textInput.value = "";
+      adminCheck.checked = false;
+      setRating(5);
+    }
+
+    function toggleReplyForm(commentId) {
+      const form = document.getElementById(`reply-form-${commentId}`);
+      if (form) {
+        form.classList.toggle("hidden");
+      }
+    }
+
+    function submitReply(e, commentId) {
+      e.preventDefault();
+      const nameEl = document.getElementById(`reply-name-${commentId}`);
+      const textEl = document.getElementById(`reply-text-${commentId}`);
+      const adminEl = document.getElementById(`reply-admin-${commentId}`);
+
+      const target = commentsData.find(c => c.id === commentId);
+      if (target) {
+        target.replies = target.replies || [];
+        target.replies.push({
+          id: Date.now(),
+          name: nameEl.value.trim() || "Umar (Rize)",
+          text: textEl.value.trim(),
+          date: "Baru saja",
+          isAdmin: adminEl.checked
+        });
+        saveComments();
+        renderComments();
+      }
+    }
+
+    function setRating(score) {
+      currentRating = score;
+      const stars = document.querySelectorAll(".star-btn");
+      const label = document.getElementById("star-label");
+      const descriptions = {
+        1: "★☆☆☆☆ (1/5 - Perlu Perbaikan)",
+        2: "★★☆☆☆ (2/5 - Kurang Puas)",
+        3: "★★★☆☆ (3/5 - Cukup Baik)",
+        4: "★★★★☆ (4/5 - Puas)",
+        5: "★★★★★ (5/5 - Sangat Puas)"
+      };
+
+      stars.forEach((btn, idx) => {
+        if (idx < score) {
+          btn.classList.add("text-amber-400");
+          btn.classList.remove("text-zinc-600");
+        } else {
+          btn.classList.remove("text-amber-400");
+          btn.classList.add("text-zinc-600");
+        }
+      });
+
+      if (label) {
+        label.textContent = descriptions[score];
+      }
+    }
+
+    function toggleDrawer() {
+      const drawer = document.getElementById("mobile-drawer");
+      const iconOpen = document.getElementById("icon-open");
+      const iconClose = document.getElementById("icon-close");
+
+      isDrawerOpen = !isDrawerOpen;
+      if (isDrawerOpen) {
+        drawer.classList.remove("hidden");
+        iconOpen.classList.add("hidden");
+        iconClose.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+        iconOpen.classList.remove("hidden");
+        iconClose.classList.add("hidden");
+      }
+    }
+
+    function updateNavHighlight(activeKey) {
+      document.querySelectorAll(".nav-link").forEach(btn => {
+        if (btn.dataset.nav === activeKey) {
+          btn.classList.add("bg-zinc-800", "text-white");
+          btn.classList.remove("text-zinc-400");
+        } else {
+          btn.classList.remove("bg-zinc-800", "text-white");
+          btn.classList.add("text-zinc-400");
+        }
+      });
+
+      document.querySelectorAll(".drawer-link").forEach(btn => {
+        if (btn.dataset.nav === activeKey) {
+          btn.classList.add("bg-zinc-800/80", "text-white");
+          btn.classList.remove("text-zinc-300");
+        } else {
+          btn.classList.remove("bg-zinc-800/80", "text-white");
+          btn.classList.add("text-zinc-300");
+        }
+      });
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll(".page-section").forEach(sec => {
+        sec.classList.add("hidden");
+      });
+
+      const target = document.getElementById("page-" + pageId);
+      if (target) {
+        target.classList.remove("hidden");
+        initScrollAnimations(target);
+      }
+
+      updateNavHighlight(pageId);
+
+      if (isDrawerOpen) {
+        toggleDrawer();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function orderWA(paket) {
+      const pesan = encodeURIComponent(`Halo Rize! Saya tertarik dengan layanan *${paket}*. Boleh info detail & slotnya?`);
+      window.open(`https://wa.me/${NOMOR_WA}?text=${pesan}`, "_blank");
+    }
+
+    function filterPortfolio(category, clickedBtn) {
+      const items = document.querySelectorAll(".portfolio-item");
+      const buttons = document.querySelectorAll(".filter-btn");
+
+      buttons.forEach(btn => {
+        btn.classList.remove("bg-white", "text-zinc-950", "font-bold");
+        btn.classList.add("bg-zinc-900", "border", "border-zinc-800", "text-zinc-300", "font-semibold");
+      });
+
+      clickedBtn.classList.remove("bg-zinc-900", "border", "border-zinc-800", "text-zinc-300", "font-semibold");
+      clickedBtn.classList.add("bg-white", "text-zinc-950", "font-bold");
+
+      items.forEach(item => {
+        if (category === "all" || item.dataset.category === category) {
+          item.style.display = "flex";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+
+    // Inisialisasi awal
+    renderComments();
+    calculateHOK();
+    initScrollAnimations(document.getElementById("page-landing"));
+  </script>
+</body>
+</html>
